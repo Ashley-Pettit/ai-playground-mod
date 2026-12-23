@@ -1,8 +1,52 @@
 # AI Playground – App Self-Improvement Cherry Picker
 
-A Claude Code mod that keeps your Claude artifacts getting better on their own. Claude works on a private **AI playground** copy of each app you switch on, as often as every hour and within a token budget you set. You look at each improvement, with before and after screenshots, and cherry-pick the ones you want into **dev**, **UAT** or **prod**.
+Claude keeps improving a private copy of your apps while you get on with your day. You look at the before and after pictures and keep only the ones you like.
 
-Claude never asks you how. It decides for itself, records each improvement on its own, and leaves your real app alone until you pick something.
+Your real app never changes until you say so.
+
+## Get started (ask Claude to do it)
+
+You need the [Claude desktop app](https://claude.ai/download) on a Windows PC or Mac, and any paid Claude plan (the free plan doesn't include the **Code** tab). You also need at least one app you've made with Claude (an artifact).
+
+1. Open the Claude desktop app and go to the **Code** tab.
+2. Copy this, paste it in and send it:
+
+   ```
+   Install the self-improve mod for me from https://github.com/Ashley-Pettit/ai-playground-mod
+   Read the README and follow the "Notes for Claude" section.
+   ```
+
+3. Claude asks before it runs anything. Approve it to carry on.
+4. When it says it's finished, close Claude completely and open it again.
+5. Go to the **Code** tab, type `/playground` and press Enter. The first time, Claude sets up your own private dashboard.
+
+## How to use it
+
+1. **Switch an app on.** In the dashboard, open **Auto improve** and set your app to **Cherry-pick**. Choose how often Claude works on it and how much of your plan it can use.
+2. **Wait a bit.** Leave the Claude app open. Claude comes up with ideas and tries them on its own copy.
+3. **Pick your favourites.** Open **Cherry-pick**, look at the pictures and press **Add to prod** to put one in your live app. Press **Skip** if you don't like it.
+
+Not sure about one? Press **Add to dev** instead. That puts it in a separate test copy so you can try it first.
+
+> **Good to know:** each run uses some of your Claude plan. Start with one app and a small budget.
+
+---
+
+# The nerdy bit
+
+Everything below is for people who want to do it by hand or know how it works.
+
+## Notes for Claude
+
+If someone asked you to install this for them, do it in this order:
+
+1. Check Git is installed (`git --version`). If it isn't, help them install it first, or use the desktop app steps under [Install by hand](#install-by-hand), which don't need it.
+2. Find Claude Code's command. Try `claude`, then `~/.local/bin/claude`. On Windows also look for `claude.exe` in `%APPDATA%\Claude\claude-code`, which is the desktop app's own copy.
+3. Run `claude plugin install self-improve --marketplace Ashley-Pettit/ai-playground-mod`.
+4. Check it's there with `claude plugin list`.
+5. Ask them to close Claude completely and open it again, then type `/playground` in the **Code** tab.
+
+Never turn on **Immediate** mode for them. It puts changes straight into the live app, so it has to be their choice.
 
 ## Where a change goes
 
@@ -17,9 +61,9 @@ Claude never asks you how. It decides for itself, records each improvement on it
 
 Dev should only hold work you chose. Claude makes new ideas every hour, some great and some not, and pouring them all into dev would bury your own work and leave you sorting out which change broke what. The playground keeps every experiment in a copy of its own, so you can judge each one by itself and throw any away at no cost. Nothing leaves it until you cherry-pick it, so every change in dev is one you meant to make.
 
-## Install
+## Install by hand
 
-### In the Claude desktop app (easiest, no terminal)
+### In the Claude desktop app (no terminal)
 
 1. Go to [claude.ai/customize/plugins](https://claude.ai/customize/plugins) and add the marketplace `Ashley-Pettit/ai-playground-mod`.
 2. In the desktop app's **Code** tab, click **+** next to the prompt box, then **Add plugins** (or **Plugins**, then **Browse plugins**).
@@ -43,7 +87,7 @@ claude plugin install self-improve --marketplace Ashley-Pettit/ai-playground-mod
 
 The terminal route needs Claude Code's command line tool and Git on that computer.
 
-## Use it
+## Set up and commands
 
 1. **Set up.** Run `/playground`. The first time, Claude publishes your own private AI Playground dashboard as a Claude artifact, lists your artifacts in it and makes an hourly scheduled task.
 2. **Switch apps on.** In the dashboard's **Auto improve** tab, set an app to **Cherry-pick**, then choose how often it runs and its token budget.
